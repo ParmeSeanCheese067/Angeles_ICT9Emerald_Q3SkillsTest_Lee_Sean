@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration UI - Refined Spacing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1e499c;
+            --accent-blue: #4a80f0;
+            --light-blue: #7cb9e8;
+            --bg-gradient: linear-gradient(180deg, #ffffff 0%, #a2d2ff 50%, #4a90e2 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            background: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 80px; 
+            height: 80px;
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 60px; }
+        
+        .logo { 
+            height: 60px;
+            width: auto;
+        }
+
+        nav { display: flex; gap: 40px; }
+        nav a {
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-weight: 800; 
+            font-size: 18px;
+        }
+
+        .nav-right { display: flex; align-items: center; gap: 35px; }
+        
+        .book-link { 
+            color: var(--primary-blue); 
+            font-weight: 600; 
+            font-size: 18px;
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+     
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        .card {
+            display: flex;
+            width: 100%;
+            max-width: 1100px;
+            background: #ffffff;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+            border-radius: 4px;
+            overflow: hidden;
+            min-height: 720px;
+        }
+
+
+        .left-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px; 
+        }
+
+        .profile-circle {
+            width: 280px;
+            height: 280px;
+            background-color: var(--light-blue);
+            border-radius: 50%;
+            margin-bottom: 50px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .upload-stack { width: 300px; }
+
+        .file-bar {
+            display: flex;
+            background: var(--primary-blue);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .btn-choose { background: var(--light-blue); color: white; padding: 12px 20px; font-size: 13px; font-weight: 700; border: none; }
+        .file-label { color: white; font-size: 12px; flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 500; }
+
+        .btn-upload { width: 100%; background: var(--accent-blue); color: white; border: none; padding: 14px; border-radius: 8px; font-weight: 800; cursor: pointer; }
+
+       
+        .right-panel {
+            flex: 1;
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 60px 70px; 
+        }
+
+        .right-panel h1 { font-size: 42px; font-weight: 700; margin-bottom: 10px; letter-spacing: -1px; }
+
+        .instr-section { margin-bottom: 30px; }
+        .instr-section summary { font-size: 12px; font-weight: 600; cursor: pointer; color: #a2d2ff; margin-bottom: 5px; }
+        .instr-section p { font-size: 11.5px; line-height: 1.6; color: #d1e3ff; opacity: 0.9; }
+
+        
+        .form-group { margin-bottom: 22px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+        
+        .form-group input { 
+            width: 100%; 
+            padding: 16px 24px; 
+            border-radius: 50px; 
+            border: none; 
+            outline: none; 
+            font-size: 15px; 
+            font-weight: 500;
+        }
+
+ 
+        .input-row { display: flex; gap: 20px; }
+        .age-col { flex: 0.4; }
+        .contact-col { flex: 1.6; }
+
+        .checkbox-container { display: flex; align-items: center; gap: 12px; font-size: 12px; margin: 30px 0; color: #d1e3ff; }
+        .checkbox-container a { color: white; font-weight: 700; text-decoration: underline; }
+
+        .submit-btn {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 18px 60px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 16px;
+            display: block;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .submit-btn:hover { transform: translateY(-3px); }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            color: var(--primary-blue);
+            font-weight: 800;
+            font-size: 26px; 
+            letter-spacing: -0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-left">
+            <img src="sea png.png" class="logo" alt="Logo">
+            <nav>
+                <a href="#">Home</a>
+                <a href="#">About Us</a>
+                <a href="#">FAQ</a>
+            </nav>
+        </div>
+        <div class="nav-right">
+            <a href="https://www.booking.com/?chal_t=1773145440022&force_referer=https%3A%2F%2Fwww.google.com%2F" class="book-link">Book Now</a>
+            <button class="login-btn">LOGIN</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="card">
+            <div class="left-panel">
+                <div class="profile-circle" id="imgPreview"></div>
+                <div class="upload-stack">
+                    <div class="file-bar" id="fileZone">
+                        <span class="btn-choose">Choose File</span>
+                        <span class="file-label" id="fileDisplay">No File Chosen</span>
+                    </div>
+                    <input type="file" id="hiddenInput" hidden accept="image/*">
+                    <button class="btn-upload">Upload Photo</button>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <h1>Registration</h1>
+                <details class="instr-section">
+                    <summary>▼ Instructions</summary>
+                    <p>Please fill out all required fields. You must be at least 18 years old. Double check your contact number before creating your account.</p>
+                </details>
+
+                <form id="regForm">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Doe" required>
+                    </div>
+                    
+                    <div class="input-row">
+                        <div class="form-group age-col">
+                            <label>Age</label>
+                            <input type="number" id="age" placeholder="18" required>
+                        </div>
+                        <div class="form-group contact-col">
+                            <label>Contact Number</label>
+                            <input type="tel" placeholder="09123456789" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="agree" required>
+                        <label for="agree">I agree with the <a href="https://policies.google.com/privacy?hl=en-US">Terms of Use and Privacy Policy</a></label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Sean Matthew Lee | 9-Emerald | AY. 25-26
+    </footer>
+
+    <script>
+        const fileZone = document.getElementById('fileZone');
+        const hiddenInput = document.getElementById('hiddenInput');
+        const fileDisplay = document.getElementById('fileDisplay');
+        const imgPreview = document.getElementById('imgPreview');
+        const regForm = document.getElementById('regForm');
+        const ageInput = document.getElementById('age');
+
+        fileZone.addEventListener('click', () => hiddenInput.click());
+
+        hiddenInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                fileDisplay.textContent = this.files[0].name;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    imgPreview.style.backgroundImage = `url('${e.target.result}')`;
+                    imgPreview.style.backgroundColor = "transparent";
+                };
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+
+        regForm.addEventListener('submit', (e) => {
+            if (parseInt(ageInput.value) < 18) {
+                e.preventDefault();
+                alert("You must be 18 years or older to register.");
+            } else {
+                alert("Account created successfully!");
+            }
+        });
+    </script>
+</body>
+</html>
